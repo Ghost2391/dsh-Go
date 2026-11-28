@@ -172,6 +172,9 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
     /** The beam round the screen's edge, on exactly while the control shows for a live task (§12). */
     private val beam = EdgeBeam(service, wm)
 
+    /** Tap and swipe marks on the screen while DSH operates it (「显示操作位置」); hidden for screenshots and injected strokes. */
+    private val touchIndicator = TouchIndicator(service, wm)
+
     /** The top of a keyboard on screen (any app's, or 插话's), from the service's windows; null when none shows. */
     private var imeTop: Int? = null
     private val imeRect = Rect()
@@ -201,15 +204,16 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
     /** A narrower line may shrink the capsule now. */
     private val shrinkTick = Runnable { renderPill() }
 
-    // 闲置时不透明度 (the ball's), 「闲置时自动收起」, 「屏幕边缘光效」 and 「用系统灵动岛显示」
+    // 闲置时不透明度 (the ball's), 「闲置时自动收起」, 「屏幕边缘光效」, 「显示操作位置」 and 「用系统灵动岛显示」
     // (设置 → 手机操控 → 悬浮条), live while showing.
     private val overlayPrefs = OverlayPrefs.prefs(service)
     private var idleOpacity = OverlayPrefs.from(overlayPrefs).idleOpacity
     private var edgeGlow = OverlayPrefs.from(overlayPrefs).edgeGlow
+    private var touchIndicatorEnabled = OverlayPrefs.from(overlayPrefs).touchIndicator
     private var systemIsland = OverlayPrefs.from(overlayPrefs).systemIsland
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == OverlayPrefs.K_OPACITY || key == OverlayPrefs.K_AUTO_FOLD || key == OverlayPrefs.K_EDGE_GLOW ||
-            key == OverlayPrefs.K_SYSTEM_ISLAND) {
+            key == OverlayPrefs.K_TOUCH_INDICATOR || key == OverlayPrefs.K_SYSTEM_ISLAND) {
             main.post { onPrefsChanged() }
         }
     }
@@ -221,6 +225,7 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
     init {
         spot = OverlayPrefs.spot(overlayPrefs)
         fold.setAutoFold(OverlayPrefs.from(overlayPrefs).autoFold, SystemClock.uptimeMillis())
+        touchIndicator.setEnabled(touchIndicatorEnabled)
         overlayPrefs.registerOnSharedPreferenceChangeListener(prefsListener)
         LiveActivity.islandListener = islandListener
         PhoneThoughts.listener = thoughtListener
@@ -394,6 +399,16 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
         if (changed) SystemClock.sleep(80) // input windows update a frame after the layout
     }
 
+    /** A tap just injected at ([x], [y]): [long] draws the hold ring (「显示操作位置」). Never blocks the gesture thread. */
+    fun showTap(x: Int, y: Int, long: Boolean) {
+        main.post { touchIndicator.showTap(x.toFloat(), y.toFloat(), long) }
+    }
+
+    /** A swipe just injected from ([x1], [y1]) to ([x2], [y2]) over [durationMs]: its trail and end ring. */
+    fun showSwipe(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long) {
+        main.post { touchIndicator.showSwipe(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), durationMs) }
+    }
+
     /** Paired hides for full-display screenshots; captures may overlap. */
     fun hideForCapture(hide: Boolean) { captureHiddenResult(hide, false) }
 
@@ -449,8 +464,10 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
             handoffCard?.root?.visibility = v
             screen?.setHidden(captureHidden)
             beam.setHidden(captureHidden || passThrough)
+            touchIndicator.setHidden(captureHidden || passThrough)
         }
-        return hide && (pill != null || confirmCard != null || handoffCard != null || screen != null || beam.attached)
+        return hide && (pill != null || confirmCard != null || handoffCard != null || screen != null ||
+            beam.attached || touchIndicator.attached)
     }
 
     /** Screen off, lock, 停止 elsewhere, service going away: answer everything pending with STOP. */
@@ -541,6 +558,7 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
                     ball?.let { b -> if (ballResting()) b.move(b.dockPos()) }
                 }
                 beam.relayout()
+                touchIndicator.relayout()
                 screen?.relayout()
                 confirmCard?.let { place(it.root, it.params, top = false) }
                 handoffCard?.let { place(it.root, it.params, top = true) }
@@ -561,6 +579,7 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
             dismissConfirm()
             dismissHandoff()
             removePill(animated = false)
+            touchIndicator.clear()
             syncAwake()
         }
     }
@@ -830,6 +849,8 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
     /** Takes the control away; [animated]: it fades first (a task that ended, not a rebuild). */
     private fun removePill(animated: Boolean, preservePrompts: Boolean = false) {
         clearPreview()
+        // No tap or swipe mark outlives the control it was drawn over.
+        touchIndicator.clear()
         screen?.let { screen = null; it.remove(animated && animationsOn()) }
         timedTask = null
         taskStartedAt = null
@@ -1620,6 +1641,11 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
             edgeGlow = p.edgeGlow
             syncBeam()
         }
+        // 显示操作位置 turned off takes any mark away at once and stops adding windows.
+        if (p.touchIndicator != touchIndicatorEnabled) {
+            touchIndicatorEnabled = p.touchIndicator
+            touchIndicator.setEnabled(touchIndicatorEnabled)
+        }
         // A new 不透明度 shows at once on a faded ball or capsule.
         applyIdle(animated = false)
         scheduleFold()
@@ -1913,6 +1939,8 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
             beam.setHidden(captureHidden || on)
             any = true
         }
+        // The marks never take a touch either; they are there for the person watching.
+        touchIndicator.setHidden(captureHidden || on)
         return any
     }
 

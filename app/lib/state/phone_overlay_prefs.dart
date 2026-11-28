@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'phone_state.dart';
 
-/// 设置 → 手机操控 → 悬浮条: 闲置时不透明度, 闲置时自动收起, 屏幕边缘光效 and 用系统灵动岛显示,
+/// 设置 → 手机操控 → 悬浮条: 闲置时不透明度, 闲置时自动收起, 屏幕边缘光效, 显示操作位置 and 用系统灵动岛显示,
 /// kept on the native side (the overlay reads them there, live). The page shows
 /// a change at once and sends it on; without the native side the change stays
 /// for this run.

@@ -53,6 +53,7 @@ internal class Actuator(private val service: AccessibilityService, private val o
         if (able(node)) {
             if (!allowed()) return Outcome(false, null)
             val ok = node.performAction(action)
+            if (ok) overlay.showTap(bounds.centerX, bounds.centerY, long)
             return Outcome(ok, if (ok) Via.NODE else null)
         }
         // A text inside a clickable row: a finger there would hit the row.
@@ -64,6 +65,7 @@ internal class Actuator(private val service: AccessibilityService, private val o
             if (able(parent) && rect.contains(bounds.centerX, bounds.centerY)) {
                 if (!allowed()) return Outcome(false, null)
                 val ok = parent.performAction(action)
+                if (ok) overlay.showTap(bounds.centerX, bounds.centerY, long)
                 return Outcome(ok, if (ok) Via.ANCESTOR else null)
             }
             parent = parent.parent
@@ -86,12 +88,17 @@ internal class Actuator(private val service: AccessibilityService, private val o
     fun tap(x: Int, y: Int, long: Boolean = false, start: ((() -> Boolean) -> Boolean)? = null): Boolean {
         val path = Path().apply { moveTo(x.toFloat(), y.toFloat()) }
         val duration = if (long) ViewConfiguration.getLongPressTimeout().toLong() + 300 else 60L
-        return gesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, duration)).build(), duration, start)
+        val ok = gesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, duration)).build(), duration, start)
+        // Pass-through is restored by gesture()'s finally: the mark shows after the stroke, never in it.
+        if (ok) overlay.showTap(x, y, long)
+        return ok
     }
 
     fun swipe(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Long = 350, start: ((() -> Boolean) -> Boolean)? = null): Boolean {
         val path = Path().apply { moveTo(x1.toFloat(), y1.toFloat()); lineTo(x2.toFloat(), y2.toFloat()) }
-        return gesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, durationMs)).build(), durationMs, start)
+        val ok = gesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, durationMs)).build(), durationMs, start)
+        if (ok) overlay.showSwipe(x1, y1, x2, y2, durationMs)
+        return ok
     }
 
     /**

@@ -713,9 +713,10 @@ class PhoneStatus {
 /// 设置 → 手机操控 → 悬浮条 (`overlayPrefs` / `setOverlayPrefs`): how opaque the
 /// ball is when idle, whether the island gets out of the way by itself (off
 /// unless the person turns it on), whether the screen's edge glows while DSH
-/// works and whether the phone's own island shows the task instead of the
-/// floating bar (both on unless turned off), as OverlayPrefs.kt. A showing
-/// overlay follows changes at once.
+/// works, whether DSH's taps and swipes are marked on screen (显示操作位置) and
+/// whether the phone's own island shows the task instead of the floating bar
+/// (all on unless turned off), as OverlayPrefs.kt. A showing overlay follows
+/// changes at once.
 class PhoneOverlayPrefs {
   const PhoneOverlayPrefs({
     this.idleOpacity = defaultOpacity,
