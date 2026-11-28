@@ -16380,6 +16380,18 @@ abstract class L10n {
   /// **'{count} 项'**
   String engineSettingsGroupCount(int count);
 
+  /// No description provided for @engineProviderPresetWorkBuddy.
+  ///
+  /// In zh, this message translates to:
+  /// **'填入 WorkBuddy 网关'**
+  String get engineProviderPresetWorkBuddy;
+
+  /// No description provided for @engineProviderPresetWorkBuddyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选 OpenAI 协议，请填写网关地址与 API Key'**
+  String get engineProviderPresetWorkBuddyHint;
+
   /// No description provided for @featuresCordisSubtitle.
   ///
   /// In zh, this message translates to:

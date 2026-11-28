@@ -5223,6 +5223,8 @@
       }
     }
   },
+  "engineProviderPresetWorkBuddy": "填入 WorkBuddy 网关",
+  "engineProviderPresetWorkBuddyHint": "已选 OpenAI 协议，请填写网关地址与 API Key",
   "featuresCordisSubtitle": "动态插件 · 引擎重启后清空",
   "featuresCordisUnavailable": "这个连接看不到 Cordis",
   "featuresCordisRemoteUnavailable": "经 DSH Remote 中转时不可用",

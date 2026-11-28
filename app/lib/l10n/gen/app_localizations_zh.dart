@@ -8821,6 +8821,12 @@ class L10nZh extends L10n {
   }
 
   @override
+  String get engineProviderPresetWorkBuddy => '填入 WorkBuddy 网关';
+
+  @override
+  String get engineProviderPresetWorkBuddyHint => '已选 OpenAI 协议，请填写网关地址与 API Key';
+
+  @override
   String get featuresCordisSubtitle => '动态插件 · 引擎重启后清空';
 
   @override

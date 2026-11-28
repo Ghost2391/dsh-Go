@@ -9344,6 +9344,12 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get engineProviderPresetWorkBuddy => 'Use WorkBuddy gateway';
+
+  @override
+  String get engineProviderPresetWorkBuddyHint => 'OpenAI protocol selected; enter gateway URL and API Key';
+
+  @override
   String get featuresCordisSubtitle => 'Dynamic plugins · Cleared when the engine restarts';
 
   @override

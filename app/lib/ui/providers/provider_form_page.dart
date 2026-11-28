@@ -187,6 +187,14 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     }
   }
 
+  void _applyWorkBuddyPreset() {
+    setState(() {
+      _api = ProviderApi.openaiCompletions;
+      if (_name.text.trim().isEmpty) _name.text = 'WorkBuddy';
+      _baseUrlNote = context.l10n.engineProviderPresetWorkBuddyHint;
+    });
+  }
+
   void _showErrors(Map<_F, String> errors) {
     setState(() {
       _errors = errors;
@@ -391,7 +399,21 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
               children: [
                 FormFieldGroup(
                   children: [
+                    if (!_isEdit)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: OutlinedButton.icon(
+                            key: const ValueKey('provider-preset-workbuddy'),
+                            onPressed: busy ? null : _applyWorkBuddyPreset,
+                            icon: const Icon(AppIcons.add, size: 18),
+                            label: Text(l10n.engineProviderPresetWorkBuddy),
+                          ),
+                        ),
+                      ),
                     FormFieldBlock(
+                      key: const ValueKey('provider-name-field'),
                       label: l10n.commonName,
                       child: TextField(
                         controller: _name,

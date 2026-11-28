@@ -719,5 +719,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "engineProviderPresetWorkBuddy": "填入 WorkBuddy 网关",
+  "engineProviderPresetWorkBuddyHint": "已选 OpenAI 协议，请填写网关地址与 API Key"
 }
