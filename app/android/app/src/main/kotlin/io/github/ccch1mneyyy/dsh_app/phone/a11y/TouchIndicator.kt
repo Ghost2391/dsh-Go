@@ -32,7 +32,10 @@ internal class TouchIndicator(private val context: Context, private val wm: Wind
     private var hidden = false
     private var enabled = true
     private var scheduled = false
+    /** Set once the control is torn down: a late [showTap]/[showSwipe] must never attach a window. */
+    @Volatile private var dead = false
 
+    val root: View get() = view
     val attached: Boolean get() = view.isAttachedToWindow
 
     private val params = WindowManager.LayoutParams(
@@ -55,7 +58,7 @@ internal class TouchIndicator(private val context: Context, private val wm: Wind
 
     /** A tap at ([x], [y]); [longPress] adds the hold ring. Ignored while the setting is off. */
     fun showTap(x: Float, y: Float, longPress: Boolean) {
-        if (!enabled) return
+        if (dead || !enabled) return
         val now = SystemClock.uptimeMillis()
         cues.add(TouchIndicatorSpec.tapCue(x, y, longPress, now, OverlayMotion.on()))
         present()
@@ -63,7 +66,7 @@ internal class TouchIndicator(private val context: Context, private val wm: Wind
 
     /** A swipe from ([x1], [y1]) to ([x2], [y2]) over [durationMs], as the injected stroke ran. */
     fun showSwipe(x1: Float, y1: Float, x2: Float, y2: Float, durationMs: Long) {
-        if (!enabled) return
+        if (dead || !enabled) return
         val now = SystemClock.uptimeMillis()
         cues.add(TouchIndicatorSpec.swipeCue(x1, y1, x2, y2, durationMs, now, OverlayMotion.on()))
         present()
@@ -89,6 +92,12 @@ internal class TouchIndicator(private val context: Context, private val wm: Wind
         view.invalidate()
     }
 
+    /** The control is torn down for good: [clear] now, and refuse any [showTap]/[showSwipe] still queued. */
+    fun shutdown() {
+        dead = true
+        clear()
+    }
+
     /** A rotation or a new display size. */
     fun relayout() {
         if (!attached) return
@@ -104,6 +113,7 @@ internal class TouchIndicator(private val context: Context, private val wm: Wind
     }
 
     private fun ensureAttached(): Boolean {
+        if (dead) return false
         if (attached) return true
         view.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
         fitScreen()
@@ -159,7 +169,7 @@ internal class TouchIndicator(private val context: Context, private val wm: Wind
     /** Draws the live cues: the tap's core and ripple, or the swipe's trail, moving point and end ring. */
     private inner class IndicatorView(context: Context) : View(context) {
         private val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        private val accent = if (dark) 0xFF97B1F0.toInt() else 0xFF4B67B4.toInt()
+        private val accent = if (dark) OverlayPalette.DARK.accent else OverlayPalette.LIGHT.accent
         private val bright = mix(accent, Color.WHITE, 0.55f)
         private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
         private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }

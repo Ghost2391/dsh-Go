@@ -579,7 +579,7 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
             dismissConfirm()
             dismissHandoff()
             removePill(animated = false)
-            touchIndicator.clear()
+            touchIndicator.shutdown()
             syncAwake()
         }
     }
@@ -1951,8 +1951,9 @@ internal class ControlOverlay(private val service: AccessibilityService) : UserG
         screen?.let { it.root to it.params },
     )
 
-    /** Every window of this control, the beam's included. */
-    private fun ownRoots(): List<View> = windows().map { it.first } + listOfNotNull(beam.root.takeIf { beam.attached })
+    /** Every window of this control, the beam's and the touch indicator's included. */
+    private fun ownRoots(): List<View> = windows().map { it.first } +
+        listOfNotNull(beam.root.takeIf { beam.attached }, touchIndicator.root.takeIf { touchIndicator.attached })
 
     /** Main-thread identity check, including invisible roots during a display capture. */
     internal fun ownsWindow(windowId: Int): Boolean = windowId >= 0 && ownRoots().any { root ->
