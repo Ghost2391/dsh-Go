@@ -27078,6 +27078,18 @@ abstract class L10n {
   /// **'运行器尚未就绪，请确认本机引擎和开发者环境已配置。'**
   String get phoneIosNeedsSetup;
 
+  /// No description provided for @phoneOptionalEnhancementsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'可选增强（无需 Shizuku 也可操控）'**
+  String get phoneOptionalEnhancementsTitle;
+
+  /// No description provided for @phoneOptionalEnhancementsDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'日常看屏、点击和滑动只需要无障碍与通知。Shizuku 或自连 ADB 仅用于后台虚拟屏、无障碍自恢复和 Android Shell。'**
+  String get phoneOptionalEnhancementsDesc;
+
   /// No description provided for @phoneTaskResultReady.
   ///
   /// In zh, this message translates to:

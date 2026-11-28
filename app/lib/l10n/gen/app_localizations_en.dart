@@ -15451,6 +15451,13 @@ class L10nEn extends L10n {
   String get phoneIosNeedsSetup => 'The runner is not ready. Check the local engine and developer setup.';
 
   @override
+  String get phoneOptionalEnhancementsTitle => 'Optional enhancements (not required)';
+
+  @override
+  String get phoneOptionalEnhancementsDesc =>
+      'Everyday screen reading, tapping and scrolling only need Accessibility and Notifications. Shizuku or wireless ADB is only for background display, auto-restore and Android Shell.';
+
+  @override
   String get phoneTaskResultReady => 'Task complete · View result';
 
   @override

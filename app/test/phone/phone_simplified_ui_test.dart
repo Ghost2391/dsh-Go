@@ -128,4 +128,22 @@ void main() {
     expect(native.callsOf('setBackgroundMode'), isEmpty);
     expect(native.callsOf('prepareRoot'), isEmpty);
   });
+
+  testWidgets('Shizuku disconnected does not block main setup and shows optional enhancements note', (tester) async {
+    final native = FakePhoneNative(
+      status: phoneStatus(
+        enabled: true,
+        a11y: true,
+        shizukuInstalled: false,
+        shizukuRunning: false,
+        shizukuGranted: false,
+      ),
+    );
+    await pumpPhone(tester, const PhoneControlScreen(), native: native);
+    expect(find.text(appL10n.phoneControlReadScreen), findsOneWidget);
+    expect(find.text(appL10n.phoneDndInstallShizuku), findsNothing);
+    expect(find.text(appL10n.phoneDndGrantShizukuHint), findsNothing);
+    expect(find.text(appL10n.phoneOptionalEnhancementsTitle), findsOneWidget);
+    expect(find.text(appL10n.phoneOptionalEnhancementsDesc), findsOneWidget);
+  });
 }

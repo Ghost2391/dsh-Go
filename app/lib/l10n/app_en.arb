@@ -4494,6 +4494,8 @@
   "phoneIosSetupHint": "Keep LocalDevVPN connected. On first use, allow control for 30 minutes.",
   "phoneIosReturnHint": "Return to this conversation when the task finishes, then stop the phone-control service.",
   "phoneIosNeedsSetup": "The runner is not ready. Check the local engine and developer setup.",
+  "phoneOptionalEnhancementsTitle": "Optional enhancements (not required)",
+  "phoneOptionalEnhancementsDesc": "Everyday screen reading, tapping and scrolling only need Accessibility and Notifications. Shizuku or wireless ADB is only for background display, auto-restore and Android Shell.",
   "phoneTaskResultReady": "Task complete · View result",
   "phoneTaskEndedResult": "Task ended · View result",
   "phoneBackgroundGuideTitle": "Confirmations and return",

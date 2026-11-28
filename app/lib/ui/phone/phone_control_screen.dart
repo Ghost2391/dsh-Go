@@ -489,6 +489,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
           gap,
           if (status.enabled) ...[
             ListPageCard(
+              title: l10n.phoneOptionalEnhancementsTitle,
               children: [
                 ListPageRow(
                   icon: AppIcons.dndMode,
@@ -499,6 +500,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                 if (PhoneSkillBanner.supported) const _SkillsRow(),
               ],
             ),
+            PageFootnote(l10n.phoneOptionalEnhancementsDesc),
             gap,
           ],
           PhoneOptionsFold(

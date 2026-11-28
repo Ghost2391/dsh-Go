@@ -14636,6 +14636,12 @@ class L10nZh extends L10n {
   String get phoneIosNeedsSetup => '运行器尚未就绪，请确认本机引擎和开发者环境已配置。';
 
   @override
+  String get phoneOptionalEnhancementsTitle => '可选增强（无需 Shizuku 也可操控）';
+
+  @override
+  String get phoneOptionalEnhancementsDesc => '日常看屏、点击和滑动只需要无障碍与通知。Shizuku 或自连 ADB 仅用于后台虚拟屏、无障碍自恢复和 Android Shell。';
+
+  @override
   String get phoneTaskResultReady => '任务完成 · 查看结果';
 
   @override
