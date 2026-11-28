@@ -443,6 +443,8 @@
   "phoneAutoCollapseHint": "Left alone, the card closes and the bar shrinks to a ball; off, only when you tap",
   "phoneEdgeGlow": "Screen edge glow",
   "phoneEdgeGlowHint": "Light round the screen while DSH works",
+  "phoneTouchIndicator": "Show touch indicator",
+  "phoneTouchIndicatorHint": "Mark tap and swipe positions on screen; never sent to the model",
   "phoneSystemIsland": "Show in the system island",
   "phoneSystemIslandHint": "On HyperOS, ColorOS and MagicOS, progress goes into the system's own island instead of the floating bar",
   "phoneSystemIslandOff": "Turn on Live activity in the notification settings first; until then the floating bar shows",

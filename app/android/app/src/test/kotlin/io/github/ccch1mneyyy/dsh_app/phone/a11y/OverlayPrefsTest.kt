@@ -14,13 +14,21 @@ class OverlayPrefsTest {
         assertFalse(p.autoFold)
         assertTrue(p.edgeGlow)
         assertTrue(p.systemIsland)
+        assertTrue(p.touchIndicator)
         assertEquals(
-            mapOf("idleOpacity" to 0.7f.toDouble(), "autoCollapse" to false, "edgeGlow" to true, "systemIsland" to true),
+            mapOf(
+                "idleOpacity" to 0.7f.toDouble(),
+                "autoCollapse" to false,
+                "edgeGlow" to true,
+                "systemIsland" to true,
+                "showTouchIndicator" to true,
+            ),
             p.toMap(),
         )
         assertTrue(p.copy(autoFold = true).toMap()["autoCollapse"] as Boolean)
         assertFalse(p.copy(edgeGlow = false).toMap()["edgeGlow"] as Boolean)
         assertFalse(p.copy(systemIsland = false).toMap()["systemIsland"] as Boolean)
+        assertFalse(p.copy(touchIndicator = false).toMap()["showTouchIndicator"] as Boolean)
     }
 
     @Test fun opacityStaysWithin30And100Percent() {

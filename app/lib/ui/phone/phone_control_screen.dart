@@ -510,6 +510,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
               Spots.phoneA11yRestore,
               Spots.phoneAutoCollapse,
               Spots.phoneEdgeGlow,
+              Spots.phoneTouchIndicator,
               Spots.phoneSystemIsland,
               Spots.phoneReturn,
               Spots.phoneBackgroundGuide,
@@ -771,6 +772,8 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
 
   Future<void> _setEdgeGlow(bool on) => ref.read(phoneOverlayPrefsProvider.notifier).setEdgeGlow(on);
 
+  Future<void> _setTouchIndicator(bool on) => ref.read(phoneOverlayPrefsProvider.notifier).setTouchIndicator(on);
+
   Future<void> _setSystemIsland(bool on) => ref.read(phoneOverlayPrefsProvider.notifier).setSystemIsland(on);
 
   /// 悬浮条: 闲置时不透明度, 闲置时自动收起, 屏幕边缘光效, 用系统灵动岛显示, 完成后返回 dsh-go.
@@ -803,6 +806,18 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             subtitle: context.l10n.phoneEdgeGlowHint,
             onTap: () => unawaited(_setEdgeGlow(!overlay.edgeGlow)),
             trailing: Switch.adaptive(value: overlay.edgeGlow, onChanged: (v) => unawaited(_setEdgeGlow(v))),
+          ),
+        ),
+        MergeSemantics(
+          child: ListPageRow(
+            icon: AppIcons.operate,
+            spot: Spots.phoneTouchIndicator,
+            subtitle: context.l10n.phoneTouchIndicatorHint,
+            onTap: () => unawaited(_setTouchIndicator(!overlay.touchIndicator)),
+            trailing: Switch.adaptive(
+              value: overlay.touchIndicator,
+              onChanged: (v) => unawaited(_setTouchIndicator(v)),
+            ),
           ),
         ),
         MergeSemantics(

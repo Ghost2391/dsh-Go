@@ -658,6 +658,8 @@
   "phoneAutoCollapseHint": "一会儿不碰就收起卡片、收成小球；关着时只在你点按时收起",
   "phoneEdgeGlow": "屏幕边缘光效",
   "phoneEdgeGlowHint": "操控时屏幕四周的流光",
+  "phoneTouchIndicator": "显示操作位置",
+  "phoneTouchIndicatorHint": "操作手机时在屏幕上标出点击和滑动位置，不会发给模型",
   "phoneSystemIsland": "用系统灵动岛显示",
   "phoneSystemIslandHint": "小米超级岛、ColorOS 流体云、荣耀 MagicOS 上，操作进度放进系统的灵动岛，不再出悬浮条",
   "phoneSystemIslandOff": "要先在通知设置里打开「实时活动」，没打开时仍用悬浮条",

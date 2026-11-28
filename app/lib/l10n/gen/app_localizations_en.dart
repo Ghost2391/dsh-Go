@@ -14923,6 +14923,12 @@ class L10nEn extends L10n {
   String get phoneEdgeGlowHint => 'Light round the screen while DSH works';
 
   @override
+  String get phoneTouchIndicator => 'Show touch indicator';
+
+  @override
+  String get phoneTouchIndicatorHint => 'Mark tap and swipe positions on screen; never sent to the model';
+
+  @override
   String get phoneSystemIsland => 'Show in the system island';
 
   @override
@@ -20252,6 +20258,9 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwPhoneEdgeGlow => 'edge glow,glow,light,effect,border';
+
+  @override
+  String get searchKwPhoneTouchIndicator => 'touch indicator,tap,swipe,pointer,gesture';
 
   @override
   String get searchKwPhoneSystemIsland => 'island,dynamic island,live updates,floating bar,capsule';

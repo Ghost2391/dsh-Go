@@ -18,9 +18,14 @@ data class OverlayPrefs(
     val autoFold: Boolean = DEFAULT_AUTO_FOLD,
     val edgeGlow: Boolean = DEFAULT_EDGE_GLOW,
     val systemIsland: Boolean = DEFAULT_SYSTEM_ISLAND,
+    val touchIndicator: Boolean = DEFAULT_TOUCH_INDICATOR,
 ) {
     fun toMap(): Map<String, Any?> = linkedMapOf(
-        "idleOpacity" to idleOpacity.toDouble(), "autoCollapse" to autoFold, "edgeGlow" to edgeGlow, "systemIsland" to systemIsland,
+        "idleOpacity" to idleOpacity.toDouble(),
+        "autoCollapse" to autoFold,
+        "edgeGlow" to edgeGlow,
+        "systemIsland" to systemIsland,
+        "showTouchIndicator" to touchIndicator,
     )
 
     companion object {
@@ -29,6 +34,7 @@ data class OverlayPrefs(
         const val K_AUTO_FOLD = "autoFold"
         const val K_EDGE_GLOW = "edgeGlow"
         const val K_SYSTEM_ISLAND = "systemIsland"
+        const val K_TOUCH_INDICATOR = "showTouchIndicator"
         private const val K_CAPSULE_ANCHOR = "capsuleAnchor"
         private const val K_CAPSULE_Y = "capsuleY"
 
@@ -53,6 +59,9 @@ data class OverlayPrefs(
         /** On: where the phone's own island takes the task (LiveActivity.islandShows), it is shown there instead of the floating bar. */
         const val DEFAULT_SYSTEM_ISLAND = true
 
+        /** On: while DSH operates the phone, tap and swipe positions are shown on screen (never sent to the model). */
+        const val DEFAULT_TOUCH_INDICATOR = true
+
         /** Within 30–100 %, on whole percents (the slider's steps are 5). */
         fun clampOpacity(v: Float): Float =
             if (v.isNaN()) DEFAULT_OPACITY else ((v.coerceIn(MIN_OPACITY, MAX_OPACITY) * 100).roundToInt() / 100f)
@@ -66,9 +75,10 @@ data class OverlayPrefs(
             p.getBoolean(K_AUTO_FOLD, DEFAULT_AUTO_FOLD),
             p.getBoolean(K_EDGE_GLOW, DEFAULT_EDGE_GLOW),
             p.getBoolean(K_SYSTEM_ISLAND, DEFAULT_SYSTEM_ISLAND),
+            p.getBoolean(K_TOUCH_INDICATOR, DEFAULT_TOUCH_INDICATOR),
         )
 
-        /** Writes what [map] carries (`idleOpacity` 0.3–1, `autoCollapse`, `edgeGlow`, `systemIsland`); the rest stays. */
+        /** Writes what [map] carries (`idleOpacity` 0.3–1, `autoCollapse`, `edgeGlow`, `systemIsland`, `showTouchIndicator`); the rest stays. */
         fun write(context: Context, map: Map<*, *>?): OverlayPrefs {
             val p = prefs(context)
             val edit = p.edit()
@@ -76,6 +86,7 @@ data class OverlayPrefs(
             (map?.get("autoCollapse") as? Boolean)?.let { edit.putBoolean(K_AUTO_FOLD, it) }
             (map?.get("edgeGlow") as? Boolean)?.let { edit.putBoolean(K_EDGE_GLOW, it) }
             (map?.get("systemIsland") as? Boolean)?.let { edit.putBoolean(K_SYSTEM_ISLAND, it) }
+            (map?.get("showTouchIndicator") as? Boolean)?.let { edit.putBoolean(K_TOUCH_INDICATOR, it) }
             edit.apply()
             return from(p)
         }

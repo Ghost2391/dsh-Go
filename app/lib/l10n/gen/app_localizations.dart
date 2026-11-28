@@ -26328,6 +26328,18 @@ abstract class L10n {
   /// **'操控时屏幕四周的流光'**
   String get phoneEdgeGlowHint;
 
+  /// No description provided for @phoneTouchIndicator.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示操作位置'**
+  String get phoneTouchIndicator;
+
+  /// No description provided for @phoneTouchIndicatorHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作手机时在屏幕上标出点击和滑动位置，不会发给模型'**
+  String get phoneTouchIndicatorHint;
+
   /// No description provided for @phoneSystemIsland.
   ///
   /// In zh, this message translates to:
@@ -35327,6 +35339,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'边缘光,光效,流光,特效,边框'**
   String get searchKwPhoneEdgeGlow;
+
+  /// No description provided for @searchKwPhoneTouchIndicator.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作位置,点击位置,滑动,指示器,触控提示'**
+  String get searchKwPhoneTouchIndicator;
 
   /// No description provided for @searchKwPhoneSystemIsland.
   ///

@@ -722,6 +722,7 @@ class PhoneOverlayPrefs {
     this.autoCollapse = defaultAutoCollapse,
     this.edgeGlow = defaultEdgeGlow,
     this.systemIsland = defaultSystemIsland,
+    this.touchIndicator = defaultTouchIndicator,
   });
 
   factory PhoneOverlayPrefs.fromMap(Map<Object?, Object?> m) => PhoneOverlayPrefs(
@@ -729,6 +730,7 @@ class PhoneOverlayPrefs {
     autoCollapse: _maybeFlag(m['autoCollapse']) ?? defaultAutoCollapse,
     edgeGlow: _maybeFlag(m['edgeGlow']) ?? defaultEdgeGlow,
     systemIsland: _maybeFlag(m['systemIsland']) ?? defaultSystemIsland,
+    touchIndicator: _maybeFlag(m['showTouchIndicator']) ?? defaultTouchIndicator,
   );
 
   /// Off: the island stays as the person left it and folds into the ball only by hand.
@@ -739,6 +741,9 @@ class PhoneOverlayPrefs {
 
   /// On: where the phone has its own island (HyperOS, ColorOS, MagicOS), the task shows there.
   static const defaultSystemIsland = true;
+
+  /// On: mark tap and swipe positions on screen while DSH operates the phone.
+  static const defaultTouchIndicator = true;
 
   /// 70 %: the line reads over light and dark pages alike (see OverlayPrefs.kt).
   static const defaultOpacity = 0.7;
@@ -761,15 +766,24 @@ class PhoneOverlayPrefs {
   /// 用系统灵动岛显示.
   final bool systemIsland;
 
+  /// 显示操作位置.
+  final bool touchIndicator;
+
   int get percent => (idleOpacity * 100).round();
 
-  PhoneOverlayPrefs copyWith({double? idleOpacity, bool? autoCollapse, bool? edgeGlow, bool? systemIsland}) =>
-      PhoneOverlayPrefs(
-        idleOpacity: idleOpacity == null ? this.idleOpacity : clampOpacity(idleOpacity),
-        autoCollapse: autoCollapse ?? this.autoCollapse,
-        edgeGlow: edgeGlow ?? this.edgeGlow,
-        systemIsland: systemIsland ?? this.systemIsland,
-      );
+  PhoneOverlayPrefs copyWith({
+    double? idleOpacity,
+    bool? autoCollapse,
+    bool? edgeGlow,
+    bool? systemIsland,
+    bool? touchIndicator,
+  }) => PhoneOverlayPrefs(
+    idleOpacity: idleOpacity == null ? this.idleOpacity : clampOpacity(idleOpacity),
+    autoCollapse: autoCollapse ?? this.autoCollapse,
+    edgeGlow: edgeGlow ?? this.edgeGlow,
+    systemIsland: systemIsland ?? this.systemIsland,
+    touchIndicator: touchIndicator ?? this.touchIndicator,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -777,10 +791,11 @@ class PhoneOverlayPrefs {
       other.idleOpacity == idleOpacity &&
       other.autoCollapse == autoCollapse &&
       other.edgeGlow == edgeGlow &&
-      other.systemIsland == systemIsland;
+      other.systemIsland == systemIsland &&
+      other.touchIndicator == touchIndicator;
 
   @override
-  int get hashCode => Object.hash(idleOpacity, autoCollapse, edgeGlow, systemIsland);
+  int get hashCode => Object.hash(idleOpacity, autoCollapse, edgeGlow, systemIsland, touchIndicator);
 }
 
 // ── Results ──────────────────────────────────────────────────────────────────
@@ -1616,11 +1631,13 @@ class PhoneChannel {
     bool? autoCollapse,
     bool? edgeGlow,
     bool? systemIsland,
+    bool? showTouchIndicator,
   }) => _overlay('setOverlayPrefs', {
     'idleOpacity': ?idleOpacity,
     'autoCollapse': ?autoCollapse,
     'edgeGlow': ?edgeGlow,
     'systemIsland': ?systemIsland,
+    'showTouchIndicator': ?showTouchIndicator,
   });
 
   /// Whether this phone has its own island the task can show in (HyperOS 超级岛,

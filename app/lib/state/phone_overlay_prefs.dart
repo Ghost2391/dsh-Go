@@ -52,6 +52,13 @@ class PhoneOverlayPrefsController extends Notifier<PhoneOverlayPrefs> {
     state = state.copyWith(systemIsland: on);
     await _channel.setOverlayPrefs(systemIsland: on);
   }
+
+  Future<void> setTouchIndicator(bool on) async {
+    await _loaded;
+    if (!ref.mounted || state.touchIndicator == on) return;
+    state = state.copyWith(touchIndicator: on);
+    await _channel.setOverlayPrefs(showTouchIndicator: on);
+  }
 }
 
 /// Whether this phone has its own island for the task (the 用系统灵动岛显示 row

@@ -14140,6 +14140,12 @@ class L10nZh extends L10n {
   String get phoneEdgeGlowHint => '操控时屏幕四周的流光';
 
   @override
+  String get phoneTouchIndicator => '显示操作位置';
+
+  @override
+  String get phoneTouchIndicatorHint => '操作手机时在屏幕上标出点击和滑动位置，不会发给模型';
+
+  @override
   String get phoneSystemIsland => '用系统灵动岛显示';
 
   @override
@@ -19200,6 +19206,9 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPhoneEdgeGlow => '边缘光,光效,流光,特效,边框';
+
+  @override
+  String get searchKwPhoneTouchIndicator => '操作位置,点击位置,滑动,指示器,触控提示';
 
   @override
   String get searchKwPhoneSystemIsland => '灵动岛,超级岛,流体云,胶囊,实时活动,悬浮条';

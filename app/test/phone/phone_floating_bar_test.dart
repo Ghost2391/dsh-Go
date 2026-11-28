@@ -25,6 +25,7 @@ const _group = '悬浮条';
 const _opacity = '闲置时不透明度';
 const _auto = '闲置时自动收起';
 const _glow = '屏幕边缘光效';
+const _touch = '显示操作位置';
 const _island = '用系统灵动岛显示';
 const _return = '完成后返回 DSH Go';
 
@@ -50,7 +51,7 @@ void main() {
       await openPhoneFold(tester, 'phone-more-options');
       expect(find.text(_group), findsOneWidget);
       final ys = [
-        for (final t in [_group, _opacity, _auto, _glow, _island, _return]) tester.getTopLeft(find.text(t)).dy,
+        for (final t in [_group, _opacity, _auto, _glow, _touch, _island, _return]) tester.getTopLeft(find.text(t)).dy,
       ];
       expect(ys, orderedEquals([...ys]..sort()));
       expect(find.text('70%'), findsOneWidget);
@@ -168,6 +169,18 @@ void main() {
       expect(_container(tester).read(phoneOverlayPrefsProvider).edgeGlow, isFalse);
     });
 
+    testWidgets('显示操作位置: on by default, the row turns it off on the native side', (tester) async {
+      final h = await pumpPhone(tester, const PhoneControlScreen(), native: FakePhoneNative(status: phoneStatus()));
+      await openPhoneFold(tester, 'phone-more-options');
+      await _reveal(tester);
+      expect(_switch(tester, _touch).value, isTrue);
+      await tester.tap(find.text(_touch));
+      await settlePhone(tester);
+      expect(_switch(tester, _touch).value, isFalse);
+      expect(h.native!.overlay['showTouchIndicator'], isFalse);
+      expect(_container(tester).read(phoneOverlayPrefsProvider).touchIndicator, isFalse);
+    });
+
     testWidgets('完成后返回 DSH Go: toggled and kept in the app', (tester) async {
       await pumpPhone(tester, const PhoneControlScreen(), native: FakePhoneNative(status: phoneStatus()));
       await openPhoneFold(tester, 'phone-more-options');
@@ -218,9 +231,11 @@ void main() {
       expect(const PhoneOverlayPrefs().autoCollapse, isFalse);
       expect(PhoneOverlayPrefs.fromMap(const {'autoCollapse': true}).autoCollapse, isTrue);
       expect(PhoneOverlayPrefs.fromMap(const {'idleOpacity': 0.5, 'autoCollapse': true}).percent, 50);
-      // 屏幕边缘光效 and 用系统灵动岛显示 are on unless turned off.
+      // 屏幕边缘光效, 显示操作位置 and 用系统灵动岛显示 are on unless turned off.
       expect(PhoneOverlayPrefs.fromMap(const {}).edgeGlow, isTrue);
       expect(PhoneOverlayPrefs.fromMap(const {'edgeGlow': false}).edgeGlow, isFalse);
+      expect(PhoneOverlayPrefs.fromMap(const {}).touchIndicator, isTrue);
+      expect(PhoneOverlayPrefs.fromMap(const {'showTouchIndicator': false}).touchIndicator, isFalse);
       expect(PhoneOverlayPrefs.fromMap(const {}).systemIsland, isTrue);
       expect(PhoneOverlayPrefs.fromMap(const {'systemIsland': false}).systemIsland, isFalse);
     });

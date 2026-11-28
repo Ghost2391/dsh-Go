@@ -807,6 +807,13 @@ abstract final class Spots {
     keywords: (l) => l.searchKwPhoneEdgeGlow,
     condition: SpotCondition.phoneControlOn,
   );
+  static final phoneTouchIndicator = SettingSpot(
+    'phone-touch-indicator',
+    page: SettingsPageId.phone,
+    title: (l) => l.phoneTouchIndicator,
+    keywords: (l) => l.searchKwPhoneTouchIndicator,
+    condition: SpotCondition.phoneControlOn,
+  );
   static final phoneSystemIsland = SettingSpot(
     'phone-system-island',
     page: SettingsPageId.phone,
@@ -1272,6 +1279,7 @@ final _rows = <SettingSpot>[
   Spots.phoneConfirm,
   Spots.phoneAutoCollapse,
   Spots.phoneEdgeGlow,
+  Spots.phoneTouchIndicator,
   Spots.phoneSystemIsland,
   Spots.phoneReturn,
   Spots.phoneBackgroundGuide,
